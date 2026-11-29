@@ -7,377 +7,438 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #030305; color: #ffffff; padding: 15px 10px; display: flex; justify-content: center; min-height: 100vh; }
-        
-        /* عرض الواجهة */
-        .wrapper { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 15px; }
-
-        /* الهيدر العلوي */
-        .top-banner {
-            position: relative;
-            background: linear-gradient(135deg, rgba(147, 51, 234, 0.25), rgba(236, 72, 153, 0.25));
-            border: 2px solid #c084fc; border-radius: 14px; padding: 15px 12px; text-align: center;
-            box-shadow: 0 0 18px rgba(192, 132, 252, 0.3);
+        body { 
+            background-color: #030305; 
+            color: #ffffff; 
+            padding: 20px 10px; 
+            display: flex; 
+            justify-content: center; 
+            min-height: 100vh; 
         }
-        .side-note-left { position: absolute; top: -20px; right: 5px; font-size: 0.75rem; color: #e2e8f0; transform: rotate(-8deg); }
-        .side-note-right { position: absolute; top: -20px; left: 5px; font-size: 0.75rem; color: #e2e8f0; transform: rotate(8deg); }
-        .banner-title { color: #f472b6; font-size: 1.3rem; font-weight: bold; margin-bottom: 4px; }
-        .banner-sub { color: #cbd5e1; font-size: 0.85rem; margin-bottom: 6px; }
-        .banner-name { color: #facc15; font-size: 1.2rem; font-weight: bold; text-shadow: 0 0 10px rgba(250, 204, 21, 0.5); }
         
-        .profile-avatar-wrap {
-            margin: 10px auto 8px; width: 120px; height: 120px; border-radius: 50%; padding: 3px;
-            background: linear-gradient(135deg, #facc15, #ec4899, #8b5cf6);
-            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
-            display: flex; align-items: center; justify-content: center;
+        .wrapper { 
+            width: 100%; 
+            max-width: 650px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
         }
-        .profile-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #090a10; background: #11131f; display: block; }
-        
-        .banner-sub-badge { margin-top: 4px; color: #e9d5ff; font-size: 0.8rem; font-weight: bold; line-height: 1.35; direction: ltr; unicode-bidi: isolate; }
-        .banner-sub-badge-second { margin-top: 2px; color: #fbcfe8; font-size: 0.8rem; font-weight: bold; line-height: 1.35; direction: ltr; unicode-bidi: isolate; }
 
-        /* البطاقة الموحدة (الهوية) */
-        .main-id-card {
-            background: #090a10;
-            border: 2px solid #c084fc;
-            border-radius: 14px;
-            box-shadow: 0 0 20px rgba(192, 132, 252, 0.4);
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        /* تصميم البطاقة (رخصة) */
+        .id-card {
+            background-color: #e5e7eb; /* لون خلفية البطاقة الفاتح */
+            border-radius: 15px;
+            border: 4px solid #9ca3af;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
             position: relative;
             overflow: hidden;
+            color: #000;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        /* تصميم خطوط الهوية بالخلفية */
-        .main-id-card::before {
+        /* خلفية البطاقة (شعارات وخطوط الببجي) */
+        .id-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; height: 5px;
-            background: linear-gradient(90deg, #facc15, #ec4899, #8b5cf6);
+            top: 0; left: 0; right: 0; bottom: 0;
+            /* استخدام صورة الشعار كخلفية خفيفة */
+            background-image: url('https://upload.wikimedia.org/wikipedia/en/8/85/PUBG_Mobile_Logo.png'); 
+            background-position: left center;
+            background-repeat: no-repeat;
+            background-size: 150px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
         }
 
         /* رأس البطاقة */
-        .card-header-title {
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #facc15;
-            border-bottom: 2px dashed rgba(192, 132, 252, 0.4);
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #000;
             padding-bottom: 10px;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
         }
 
-        /* أقسام الحسابات داخل البطاقة */
-        .section-block {
-            background: #11131f;
-            border-radius: 10px;
+        .card-title-area {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .card-title-area h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title-area h1 i {
+            font-size: 1.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* صورة الشخصية */
+        .profile-pic {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #000;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            background: #fff;
+        }
+
+        /* قسم البيانات */
+        .data-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* بطاقة المنصة */
+        .platform-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #9ca3af;
+            border-radius: 8px;
             padding: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
             display: flex;
             flex-direction: column;
             gap: 8px;
+            backdrop-filter: blur(2px);
         }
 
-        .section-title {
+        .platform-header {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            font-weight: bold;
-            color: #fff;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 6px;
+            gap: 10px;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 5px;
         }
 
-        /* الدوائر والألوان */
-        .circle-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; flex-shrink: 0; }
-        .bg-fb { background: #1877f2; }
-        .bg-wa { background: #25d366; }
-        .bg-tg { background: #24a1de; }
-        .bg-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .bg-sc { background: #fffc00; color: #000 !important; }
-        .bg-tt { background: #000; border: 1px solid #333; }
-        .bg-tw { background: #000; border: 1px solid #334155; }
-        .bg-ph { background: #16a34a; }
-        .bg-cv { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); }
+        .platform-header i {
+            font-size: 1.3rem;
+            color: #000;
+        }
 
-        /* الأسطر الداخلية */
-        .data-item {
+        .platform-header span {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #111;
+        }
+
+        .data-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: #090a10;
-            padding: 6px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #fff;
+            padding: 5px 8px;
+            border-radius: 5px;
+            border: 1px solid #e5e7eb;
         }
-        
-        .item-label { display: flex; align-items: center; gap: 4px; color: #94a3b8; font-size: 0.75rem; min-width: 50px; flex-shrink: 0; }
-        
-        .item-val { color: #ffffff; font-size: 0.8rem; flex-grow: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: ltr; text-align: left; }
-        .item-val-ar { color: #ffffff; font-size: 0.8rem; flex-grow: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: rtl; text-align: right; }
 
-        .btn-copy-small { background: #2563eb; color: #fff; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.7rem; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-        .btn-visit-small { background: #facc15; color: #000; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .btn-visit-small:hover { background: #eab308; }
+        .data-row .label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #4b5563;
+            min-width: 50px;
+        }
 
-        /* السيرة الذاتية */
-        .cv-panel { background: rgba(15, 17, 30, 0.92); border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .cv-welcome-bar { background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16)); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 8px; padding: 6px 8px; color: #fde047; font-weight: bold; font-size: 0.8rem; text-align: center; direction: ltr; unicode-bidi: isolate; }
-        .cv-note { background: #090b14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 10px; color: #f8fafc; font-size: 0.85rem; line-height: 1.65; text-align: center; }
-        .cv-highlight { color: #facc15; font-weight: bold; display: block; margin: 4px 0; }
-        .cv-muted { color: #cbd5e1; display: block; }
-        .cv-footer-line { color: #fbcfe8; font-weight: bold; display: block; margin-top: 4px; }
+        .data-row .value {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #000;
+            flex-grow: 1;
+            direction: ltr;
+            text-align: left;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
 
-        .footer-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; color: #cbd5e1; font-size: 0.9rem; }
+        .data-row .value.ar {
+            direction: rtl;
+            text-align: right;
+        }
 
-        /* للموبايل */
+        /* الأزرار */
+        .btn-copy, .btn-visit {
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .btn-copy { background: #2563eb; color: #fff; }
+        .btn-visit { background: #facc15; color: #000; }
+
+        /* السيرة الذاتية (تذييل البطاقة) */
+        .card-footer-note {
+            margin-top: 10px;
+            border-top: 2px dashed #6b7280;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #333;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+        }
+
+        .highlight-text {
+            color: #b91c1c;
+            font-size: 0.9rem;
+        }
+
+        /* إخفاء الكلمات اللي ما تناسب الموبايل */
         @media (max-width: 500px) {
-            .item-label { display: none; }
-            .data-item { padding: 5px; gap: 4px; }
-            .btn-copy-small, .btn-visit-small { padding: 4px 6px; font-size: 0.65rem; }
+            .data-row .label { display: none; }
+            .data-row { padding: 4px; }
+            .id-card { padding: 12px; }
+            .profile-pic { width: 70px; height: 70px; }
+            .card-title-area h1 { font-size: 1.3rem; }
         }
     </style>
 </head>
 <body>
 
 <div class="wrapper">
-
-    <!-- الهيدر -->
-    <div class="top-banner">
-        <div class="side-note-left">تابعني على جميع المنصات ↗</div>
-        <div class="side-note-right">↖ كل حساب في مكانه ♡</div>
-        <div class="banner-title">★ أهلاً بك ★</div>
-        <div class="banner-sub">هذه معلومات لحسابات التواصل الاجتماعي للسيد</div>
-        <div class="banner-name">✨ [ "سيد حسين عطيه الموسوي" ] ✨</div>
-        <div class="profile-avatar-wrap">
-            <img class="profile-avatar" src="DSC_2259.jpg" alt="سيد حسين عطيه الموسوي">
-        </div>
-        <div class="banner-sub-badge">(▂▃▅▆▇ 🌟الهاشمي 🌟 ▇▆▅▃▂)</div>
-        <div class="banner-sub-badge-second">(▂▃▅▆▇ 🌟ابن الشايب 🌟 ▇▆▅▃▂)</div>
-    </div>
-
+    
     <!-- البطاقة الموحدة (رخصة الحسابات) -->
-    <div class="main-id-card">
+    <div class="id-card">
         
-        <div class="card-header-title">💳 بطاقة الحسابات الرسمية 💳</div>
-
-        <!-- 1. الأرقام -->
-        <div class="section-block border-green">
-            <div class="section-title">
-                <div class="circle-icon bg-ph"><i class="fa-solid fa-phone"></i></div>
-                أرقام الهاتف
+        <!-- رأس البطاقة -->
+        <div class="card-header">
+            <div class="card-title-area">
+                <h1><i class="fa-solid fa-address-card"></i> رخصة الحسابات</h1>
+                <div class="card-subtitle">سيد حسين عطيه الموسوي</div>
+                <div class="card-subtitle" style="font-size: 0.75rem; color: #555;">الهاشمي - ابن الشايب</div>
             </div>
-            <div class="data-item">
-                <span class="item-label">رقم 1</span>
-                <span class="item-val">07853349876</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="tel:07853349876">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">رقم 2</span>
-                <span class="item-val">07887352327</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('07887352327', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="tel:07887352327">زيارة</a>
-            </div>
+            <!-- صورتك الشخصية هنا -->
+            <img class="profile-pic" src="DSC_2259.jpg" alt="سيد حسين عطيه الموسوي" onerror="this.src='https://via.placeholder.com/90x90?text=صورة'">
         </div>
 
-        <!-- 2. واتساب -->
-        <div class="section-block border-green">
-            <div class="section-title">
-                <div class="circle-icon bg-wa"><i class="fa-brands fa-whatsapp"></i></div>
-                واتساب
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسين عطيه الموسوي</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسين عطيه الموسوي', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">الرقم</span>
-                <span class="item-val">07853349876</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
-            </div>
-        </div>
+        <!-- محتوى البطاقة (البيانات) -->
+        <div class="data-grid">
 
-        <!-- 3. تليجرام -->
-        <div class="section-block border-cyan">
-            <div class="section-title">
-                <div class="circle-icon bg-tg"><i class="fa-brands fa-telegram"></i></div>
-                تليجرام
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسوني السيد</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">@H_1_S_2</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('@H_1_S_2', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 4. فيسبوك -->
-        <div class="section-block border-blue">
-            <div class="section-title">
-                <div class="circle-icon bg-fb"><i class="fa-brands fa-facebook-f"></i></div>
-                فيسبوك
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسوني السيد</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">@Hassouni2009</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('@Hassouni2009', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 5. انستغرام -->
-        <div class="section-block border-pink">
-            <div class="section-title">
-                <div class="circle-icon bg-ig"><i class="fa-brands fa-instagram"></i></div>
-                انستغرام
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسوني السيد</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">_has2009</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('_has2009', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 6. سناب شات -->
-        <div class="section-block border-yellow">
-            <div class="section-title">
-                <div class="circle-icon bg-sc"><i class="fa-brands fa-snapchat"></i></div>
-                سناب شات
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">السيد</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('السيد', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">Has17-2009</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('Has17-2009', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 7. تويتر -->
-        <div class="section-block border-blue">
-            <div class="section-title">
-                <div class="circle-icon bg-tw"><i class="fa-brands fa-x-twitter"></i></div>
-                تويتر (X)
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسين عطيه</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسين عطيه', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">@Hassouni100k</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('@Hassouni100k', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 8. تيك توك 1 -->
-        <div class="section-block border-pink">
-            <div class="section-title">
-                <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
-                تيك توك 1
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">حسوني السيد</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">hs_16_4</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('hs_16_4', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 9. تيك توك 2 -->
-        <div class="section-block border-pink">
-            <div class="section-title">
-                <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
-                تيك توك 2
-            </div>
-            <div class="data-item">
-                <span class="item-label">الاسم</span>
-                <span class="item-val-ar">الموسوي</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('الموسوي', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
-            </div>
-            <div class="data-item">
-                <span class="item-label">اليوزر</span>
-                <span class="item-val">hs_16_1</span>
-                <button type="button" class="btn-copy-small" onclick="copyVal('hs_16_1', this.parentElement);">نسخ</button>
-                <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
-            </div>
-        </div>
-
-        <!-- 10. السيرة الذاتية -->
-        <div class="section-block border-cv-card">
-            <div class="section-title">
-                <div class="circle-icon bg-cv"><i class="fa-solid fa-id-card"></i></div>
-                السيرة الذاتية
-            </div>
-            <div class="cv-panel">
-                <div class="cv-welcome-bar">▂▃▅▆▇ 🌟 أهلاً بك 🌟 ▇▆▅▃▂</div>
-                <div class="cv-note">
-                    <span class="cv-muted">عذراً، لسنا متاحين الآن...</span>
-                    <span class="cv-muted">ولكن</span>
-                    <span class="cv-highlight">✨ [ سوف يتم الرد عليك بواسطة "السيد" ] ✨</span>
-                    <span class="cv-footer-line">يرجى ترك رسالتك وسنقوم بالرد قريباً ⏳👇</span>
+            <!-- أرقام الهاتف -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-solid fa-phone" style="color: #16a34a;"></i>
+                    <span>أرقام الهاتف</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">رقم 1</span>
+                    <span class="value">07853349876</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="tel:07853349876">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">رقم 2</span>
+                    <span class="value">07887352327</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('07887352327', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="tel:07887352327">زيارة</a>
                 </div>
             </div>
+
+            <!-- واتساب -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                    <span>واتساب</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسين عطيه الموسوي</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسين عطيه الموسوي', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">الرقم</span>
+                    <span class="value">07853349876</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- تيليجرام -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-telegram" style="color: #24a1de;"></i>
+                    <span>تيليجرام</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">@H_1_S_2</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('@H_1_S_2', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- فيسبوك -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i>
+                    <span>فيسبوك</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">@Hassouni2009</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('@Hassouni2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- انستغرام -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-instagram" style="color: #dc2743;"></i>
+                    <span>انستغرام</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">_has2009</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('_has2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- سناب شات -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-snapchat" style="color: #eab308;"></i>
+                    <span>سناب شات</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">السيد</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">Has17-2009</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('Has17-2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- تويتر -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-x-twitter" style="color: #000;"></i>
+                    <span>تويتر (X)</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسين عطيه</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسين عطيه', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">@Hassouni100k</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('@Hassouni100k', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- تيك توك 1 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-tiktok" style="color: #000;"></i>
+                    <span>تيك توك 1</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">hs_16_4</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('hs_16_4', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+            <!-- تيك توك 2 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <i class="fa-brands fa-tiktok" style="color: #000;"></i>
+                    <span>تيك توك 2</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">الاسم</span>
+                    <span class="value ar">الموسوي</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('الموسوي', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
+                </div>
+                <div class="data-row">
+                    <span class="label">اليوزر</span>
+                    <span class="value">hs_16_1</span>
+                    <button type="button" class="btn-copy" onclick="copyVal('hs_16_1', this.parentElement);">نسخ</button>
+                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
+                </div>
+            </div>
+
+        </div> <!-- نهاية البيانات -->
+
+        <!-- السيرة الذاتية (في أسفل البطاقة) -->
+        <div class="card-footer-note">
+            <div style="margin-bottom: 5px;">🌟 أهلاً بك 🌟</div>
+            عذراً، لسنا متاحين الآن... ولكن<br>
+            <span class="highlight-text">✨ [ سوف يتم الرد عليك بواسطة "السيد" ] ✨</span><br>
+            يرجى ترك رسالتك وسنقوم بالرد قريباً ⏳👇
         </div>
 
-    </div>
-
-    <!-- التذييل -->
-    <div class="footer-bar">
-        <span>♡</span>
-        <span>👑 وجودكم يسعدني 👑</span>
-        <span>😊</span>
-    </div>
+    </div> <!-- نهاية البطاقة -->
 
 </div>
 
 <script>
     function copyVal(text, element) {
         navigator.clipboard.writeText(text).then(() => {
-            const btn = element.querySelector('.btn-copy-small');
+            const btn = element.querySelector('.btn-copy');
             if(btn) {
                 const orig = btn.innerText;
                 btn.innerText = "تم!";
