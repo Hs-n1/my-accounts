@@ -3,451 +3,529 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حسابات سيد حسين عطيه الموسوي</title>
+    <title>بطاقة حسابات سيد حسين عطيه الموسوي</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { 
-            background-color: #030305; 
-            color: #ffffff; 
-            padding: 20px 10px; 
-            display: flex; 
-            justify-content: center; 
-            min-height: 100vh; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
-        .wrapper { 
-            width: 100%; 
-            max-width: 650px; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 15px; 
+        body {
+            background-color: #090b10;
+            color: #111827;
+            min-height: 100vh;
+            padding: 16px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
         }
 
-        /* تصميم البطاقة (رخصة) */
-        .id-card {
-            background-color: #e5e7eb; /* لون خلفية البطاقة الفاتح */
-            border-radius: 15px;
+        /* إطار البطاقة المستوحى من الصورة */
+        .id-holder {
+            width: 100%;
+            max-width: 540px;
+            background: #e5e7eb;
             border: 4px solid #9ca3af;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
             position: relative;
-            overflow: hidden;
-            color: #000;
-            padding: 20px;
+        }
+        .id-clip {
+            width: 74px;
+            height: 16px;
+            background: linear-gradient(to bottom, #f3f4f6, #9ca3af);
+            border: 2px solid #6b7280;
+            border-radius: 6px;
+            margin: -22px auto 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+        }
+        .id-card {
+            background: #f9fafb;
+            border: 2px solid #1f2937;
+            border-radius: 12px;
+            padding: 14px 12px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-        }
-
-        /* خلفية البطاقة (شعارات وخطوط الببجي) */
-        .id-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            /* استخدام صورة الشعار كخلفية خفيفة */
-            background-image: url('https://upload.wikimedia.org/wikipedia/en/8/85/PUBG_Mobile_Logo.png'); 
-            background-position: left center;
-            background-repeat: no-repeat;
-            background-size: 150px;
-            opacity: 0.1;
-            pointer-events: none;
-            z-index: 0;
+            gap: 12px;
         }
 
         /* رأس البطاقة */
-        .card-header {
+        .id-header {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 2px solid #000;
+            gap: 10px;
+            border-bottom: 2px solid #111827;
             padding-bottom: 10px;
-            position: relative;
-            z-index: 1;
         }
-
-        .card-title-area {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
+        .id-title-box {
+            text-align: center;
+            flex: 1;
         }
-
-        .card-title-area h1 {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: #000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .card-title-area h1 i {
-            font-size: 1.5rem;
-        }
-
-        .card-subtitle {
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: #333;
-        }
-
-        /* صورة الشخصية */
-        .profile-pic {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            border: 3px solid #000;
-            object-fit: cover;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-            background: #fff;
-        }
-
-        /* قسم البيانات */
-        .data-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* بطاقة المنصة */
-        .platform-card {
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #9ca3af;
-            border-radius: 8px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            backdrop-filter: blur(2px);
-        }
-
-        .platform-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid #d1d5db;
-            padding-bottom: 5px;
-        }
-
-        .platform-header i {
+        .id-main-title {
             font-size: 1.3rem;
-            color: #000;
+            font-weight: 900;
+            color: #111827;
+            line-height: 1.25;
+        }
+        .id-sub-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #4b5563;
+            margin-top: 2px;
+        }
+        .id-avatar-box {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 3px solid #111827;
+            overflow: hidden;
+            background: #1f2937;
+            flex-shrink: 0;
+        }
+        .id-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
         }
 
-        .platform-header span {
-            font-weight: bold;
-            font-size: 1rem;
-            color: #111;
+        /* معلومات الهوية العلوية */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            gap: 6px 10px;
+            background: #ffffff;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+        .info-label {
+            font-weight: 800;
+            color: #1f2937;
+        }
+        .info-val {
+            font-weight: 700;
+            color: #111827;
         }
 
-        .data-row {
+        /* شبكة الحسابات داخل البطاقة */
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .acc-card {
+            background: #ffffff;
+            border: 1.5px solid #1f2937;
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .acc-head {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 5px;
+            text-decoration: none;
+            color: #111827;
+        }
+        .acc-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .bg-ph { background: #16a34a; }
+        .bg-ph2 { background: #2563eb; }
+        .bg-wa { background: #22c55e; }
+        .bg-tg { background: #0284c7; }
+        .bg-fb { background: #1877f2; }
+        .bg-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+        .bg-sc { background: #eab308; color: #000 !important; }
+        .bg-tw { background: #111827; }
+        .bg-tt { background: #000000; }
+
+        .acc-name {
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .acc-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .acc-row {
+            background: #f3f4f6;
+            border-radius: 6px;
+            padding: 4px 6px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            background: #fff;
-            padding: 5px 8px;
-            border-radius: 5px;
-            border: 1px solid #e5e7eb;
+            gap: 5px;
+            text-decoration: none;
+            color: #111827;
+            font-size: 0.72rem;
         }
-
-        .data-row .label {
-            font-size: 0.75rem;
-            font-weight: bold;
+        .acc-row:hover {
+            background: #e5e7eb;
+        }
+        .row-tag {
             color: #4b5563;
-            min-width: 50px;
+            font-weight: 700;
+            flex-shrink: 0;
         }
-
-        .data-row .value {
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: #000;
-            flex-grow: 1;
+        .row-val {
+            font-weight: 700;
             direction: ltr;
             text-align: left;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
+            word-break: break-all;
+            flex: 1;
         }
-
-        .data-row .value.ar {
+        .row-val-ar {
+            font-weight: 700;
             direction: rtl;
             text-align: right;
+            word-break: break-all;
+            flex: 1;
         }
-
-        /* الأزرار */
-        .btn-copy, .btn-visit {
+        .copy-btn {
+            background: #111827;
+            color: #fff;
             border: none;
             border-radius: 4px;
-            padding: 4px 8px;
-            font-size: 0.7rem;
-            font-weight: bold;
+            padding: 2px 6px;
+            font-size: 0.65rem;
+            font-weight: 700;
             cursor: pointer;
-            text-decoration: none;
             flex-shrink: 0;
         }
 
-        .btn-copy { background: #2563eb; color: #fff; }
-        .btn-visit { background: #facc15; color: #000; }
-
-        /* السيرة الذاتية (تذييل البطاقة) */
-        .card-footer-note {
-            margin-top: 10px;
-            border-top: 2px dashed #6b7280;
-            padding-top: 10px;
+        /* ملاحظة أسفل البطاقة مثل عبارة التنبيه في الصورة */
+        .id-footer-note {
+            background: #ffffff;
+            border: 1.5px solid #1f2937;
+            border-radius: 10px;
+            padding: 8px 10px;
             text-align: center;
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: #333;
-            position: relative;
-            z-index: 1;
-            line-height: 1.5;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.55;
+        }
+        .id-footer-sub {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 2px;
         }
 
-        .highlight-text {
-            color: #b91c1c;
-            font-size: 0.9rem;
-        }
-
-        /* إخفاء الكلمات اللي ما تناسب الموبايل */
-        @media (max-width: 500px) {
-            .data-row .label { display: none; }
-            .data-row { padding: 4px; }
-            .id-card { padding: 12px; }
-            .profile-pic { width: 70px; height: 70px; }
-            .card-title-area h1 { font-size: 1.3rem; }
+        @media (max-width: 440px) {
+            .accounts-grid {
+                grid-template-columns: 1fr;
+            }
+            .id-main-title {
+                font-size: 1.12rem;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="wrapper">
-    
-    <!-- البطاقة الموحدة (رخصة الحسابات) -->
+<div class="id-holder">
+    <div class="id-clip"></div>
     <div class="id-card">
-        
+
         <!-- رأس البطاقة -->
-        <div class="card-header">
-            <div class="card-title-area">
-                <h1><i class="fa-solid fa-address-card"></i> رخصة الحسابات</h1>
-                <div class="card-subtitle">سيد حسين عطيه الموسوي</div>
-                <div class="card-subtitle" style="font-size: 0.75rem; color: #555;">الهاشمي - ابن الشايب</div>
+        <div class="id-header">
+            <div class="id-title-box">
+                <div class="id-main-title">بطاقة حسابات السيد</div>
+                <div class="id-sub-title">★ أهلاً بك • كل حساب في مكانه ★</div>
             </div>
-            <!-- صورتك الشخصية هنا -->
-            <img class="profile-pic" src="DSC_2259.jpg" alt="سيد حسين عطيه الموسوي" onerror="this.src='https://via.placeholder.com/90x90?text=صورة'">
+            <div class="id-avatar-box">
+                <img src="DSC_2259.jpg" alt="سيد حسين عطيه الموسوي">
+            </div>
         </div>
 
-        <!-- محتوى البطاقة (البيانات) -->
-        <div class="data-grid">
+        <!-- بيانات الهوية -->
+        <div class="info-grid">
+            <div class="info-label">الاسم:</div>
+            <div class="info-val">سيد حسين عطيه الموسوي</div>
 
-            <!-- أرقام الهاتف -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-solid fa-phone" style="color: #16a34a;"></i>
-                    <span>أرقام الهاتف</span>
+            <div class="info-label">اللقب 1:</div>
+            <div class="info-val">🌟 الهاشمي 🌟</div>
+
+            <div class="info-label">اللقب 2:</div>
+            <div class="info-val">🌟 ابن الشايب 🌟</div>
+
+            <div class="info-label">الحالة:</div>
+            <div class="info-val">عذراً لسنا متاحين الآن — سيتم الرد بواسطة "السيد"</div>
+        </div>
+
+        <!-- الحسابات والأرقام -->
+        <div class="accounts-grid">
+
+            <!-- رقمي 1 -->
+            <div class="acc-card">
+                <a class="acc-head" href="tel:07853349876">
+                    <div class="acc-icon bg-ph"><i class="fa-solid fa-phone"></i></div>
+                    <div class="acc-name">رقمي 1</div>
+                </a>
+                <div class="acc-rows">
+                    <a class="acc-row" href="tel:07853349876">
+                        <span class="row-tag">الرقم:</span>
+                        <span class="row-val">07853349876</span>
+                        <button type="button" class="copy-btn" onclick="event.preventDefault(); event.stopPropagation(); copyText('07853349876', this);">نسخ</button>
+                    </a>
                 </div>
-                <div class="data-row">
-                    <span class="label">رقم 1</span>
-                    <span class="value">07853349876</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="tel:07853349876">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">رقم 2</span>
-                    <span class="value">07887352327</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('07887352327', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="tel:07887352327">زيارة</a>
+            </div>
+
+            <!-- رقمي 2 -->
+            <div class="acc-card">
+                <a class="acc-head" href="tel:07887352327">
+                    <div class="acc-icon bg-ph2"><i class="fa-solid fa-phone"></i></div>
+                    <div class="acc-name">رقمي 2</div>
+                </a>
+                <div class="acc-rows">
+                    <a class="acc-row" href="tel:07887352327">
+                        <span class="row-tag">الرقم:</span>
+                        <span class="row-val">07887352327</span>
+                        <button type="button" class="copy-btn" onclick="event.preventDefault(); event.stopPropagation(); copyText('07887352327', this);">نسخ</button>
+                    </a>
                 </div>
             </div>
 
             <!-- واتساب -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
-                    <span>واتساب</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسين عطيه الموسوي</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسين عطيه الموسوي', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">الرقم</span>
-                    <span class="value">07853349876</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://wa.me/9647853349876" target="_blank">زيارة</a>
-                </div>
-            </div>
-
-            <!-- تيليجرام -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-telegram" style="color: #24a1de;"></i>
-                    <span>تيليجرام</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسوني السيد</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">@H_1_S_2</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('@H_1_S_2', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://t.me/H_1_S_2" target="_blank">زيارة</a>
+            <div class="acc-card">
+                <a class="acc-head" href="https://wa.me/9647853349876" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-wa"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="acc-name">واتساب</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسين عطيه الموسوي</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسين عطيه الموسوي', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرقم:</span>
+                        <span class="row-val">07853349876</span>
+                        <button type="button" class="copy-btn" onclick="copyText('07853349876', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">H_________9</span>
+                        <button type="button" class="copy-btn" onclick="copyText('H_________9', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- فيسبوك -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i>
-                    <span>فيسبوك</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسوني السيد</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">@Hassouni2009</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('@Hassouni2009', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة</a>
+            <!-- تلي -->
+            <div class="acc-card">
+                <a class="acc-head" href="https://t.me/H_1_S_2" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-tg"><i class="fa-brands fa-telegram"></i></div>
+                    <div class="acc-name">تلي</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسوني السيد</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسوني السيد', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرقم:</span>
+                        <span class="row-val">07853349876</span>
+                        <button type="button" class="copy-btn" onclick="copyText('07853349876', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">@H_1_S_2</span>
+                        <button type="button" class="copy-btn" onclick="copyText('@H_1_S_2', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- انستغرام -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-instagram" style="color: #dc2743;"></i>
-                    <span>انستغرام</span>
+            <!-- فيس -->
+            <div class="acc-card">
+                <a class="acc-head" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-fb"><i class="fa-brands fa-facebook-f"></i></div>
+                    <div class="acc-name">فيس</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسوني السيد</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسوني السيد', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">@Hassouni2009</span>
+                        <button type="button" class="copy-btn" onclick="copyText('@Hassouni2009', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرابط:</span>
+                        <span class="row-val">facebook.com/share/1C4CRYcYLw/</span>
+                        <button type="button" class="copy-btn" onclick="copyText('https://www.facebook.com/share/1C4CRYcYLw/', this);">نسخ</button>
+                    </div>
                 </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسوني السيد</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">_has2009</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('_has2009', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.instagram.com/_has2009" target="_blank">زيارة</a>
+            </div>
+
+            <!-- انستا -->
+            <div class="acc-card">
+                <a class="acc-head" href="https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-ig"><i class="fa-brands fa-instagram"></i></div>
+                    <div class="acc-name">انستا</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسوني السيد</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسوني السيد', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">_has2009</span>
+                        <button type="button" class="copy-btn" onclick="copyText('_has2009', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرابط:</span>
+                        <span class="row-val">instagram.com/_has2009</span>
+                        <button type="button" class="copy-btn" onclick="copyText('https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
             <!-- سناب شات -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-snapchat" style="color: #eab308;"></i>
-                    <span>سناب شات</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">السيد</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('السيد', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">Has17-2009</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('Has17-2009', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة</a>
+            <div class="acc-card">
+                <a class="acc-head" href="https://www.snapchat.com/add/Has17-2009" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-sc"><i class="fa-brands fa-snapchat"></i></div>
+                    <div class="acc-name">سناب شات</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">السيد</span>
+                        <button type="button" class="copy-btn" onclick="copyText('السيد', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرقم:</span>
+                        <span class="row-val">07853349876</span>
+                        <button type="button" class="copy-btn" onclick="copyText('07853349876', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">Has17-2009</span>
+                        <button type="button" class="copy-btn" onclick="copyText('Has17-2009', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
             <!-- تويتر -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-x-twitter" style="color: #000;"></i>
-                    <span>تويتر (X)</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسين عطيه</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسين عطيه', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">@Hassouni100k</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('@Hassouni100k', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://x.com/Hassouni100k" target="_blank">زيارة</a>
+            <div class="acc-card">
+                <a class="acc-head" href="https://x.com/Hassouni100k" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-tw"><i class="fa-brands fa-x-twitter"></i></div>
+                    <div class="acc-name">تويتر</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسين عطيه</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسين عطيه', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">@Hassouni 100k</span>
+                        <button type="button" class="copy-btn" onclick="copyText('@Hassouni 100k', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
             <!-- تيك توك 1 -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-tiktok" style="color: #000;"></i>
-                    <span>تيك توك 1</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">حسوني السيد</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">hs_16_4</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('hs_16_4', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة</a>
+            <div class="acc-card">
+                <a class="acc-head" href="https://www.tiktok.com/@hs_16_4" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="acc-name">تيك توك 1</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">حسوني السيد</span>
+                        <button type="button" class="copy-btn" onclick="copyText('حسوني السيد', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">hs_16_4</span>
+                        <button type="button" class="copy-btn" onclick="copyText('hs_16_4', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرابط:</span>
+                        <span class="row-val">tiktok.com/@hs_16_4</span>
+                        <button type="button" class="copy-btn" onclick="copyText('https://www.tiktok.com/@hs_16_4', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
             <!-- تيك توك 2 -->
-            <div class="platform-card">
-                <div class="platform-header">
-                    <i class="fa-brands fa-tiktok" style="color: #000;"></i>
-                    <span>تيك توك 2</span>
-                </div>
-                <div class="data-row">
-                    <span class="label">الاسم</span>
-                    <span class="value ar">الموسوي</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('الموسوي', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
-                </div>
-                <div class="data-row">
-                    <span class="label">اليوزر</span>
-                    <span class="value">hs_16_1</span>
-                    <button type="button" class="btn-copy" onclick="copyVal('hs_16_1', this.parentElement);">نسخ</button>
-                    <a class="btn-visit" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة</a>
+            <div class="acc-card">
+                <a class="acc-head" href="https://www.tiktok.com/@hs_16_1" target="_blank" rel="noopener noreferrer">
+                    <div class="acc-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="acc-name">تيك توك 2</div>
+                </a>
+                <div class="acc-rows">
+                    <div class="acc-row">
+                        <span class="row-tag">الاسم:</span>
+                        <span class="row-val-ar">الموسوي</span>
+                        <button type="button" class="copy-btn" onclick="copyText('الموسوي', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">اليوزر:</span>
+                        <span class="row-val">hs_16_1</span>
+                        <button type="button" class="copy-btn" onclick="copyText('hs_16_1', this);">نسخ</button>
+                    </div>
+                    <div class="acc-row">
+                        <span class="row-tag">الرابط:</span>
+                        <span class="row-val">tiktok.com/@hs_16_1</span>
+                        <button type="button" class="copy-btn" onclick="copyText('https://www.tiktok.com/@hs_16_1', this);">نسخ</button>
+                    </div>
                 </div>
             </div>
 
-        </div> <!-- نهاية البيانات -->
-
-        <!-- السيرة الذاتية (في أسفل البطاقة) -->
-        <div class="card-footer-note">
-            <div style="margin-bottom: 5px;">🌟 أهلاً بك 🌟</div>
-            عذراً، لسنا متاحين الآن... ولكن<br>
-            <span class="highlight-text">✨ [ سوف يتم الرد عليك بواسطة "السيد" ] ✨</span><br>
-            يرجى ترك رسالتك وسنقوم بالرد قريباً ⏳👇
         </div>
 
-    </div> <!-- نهاية البطاقة -->
+        <!-- ملاحظة أسفل البطاقة -->
+        <div class="id-footer-note">
+            يرجى ترك رسالتك وسنقوم بالرد قريباً ⏳👇 • 👑 وجودكم يسعدني 👑
+            <span class="id-footer-sub">بطاقة تعريفية رسمية لحسابات سيد حسين عطيه الموسوي</span>
+        </div>
 
+    </div>
 </div>
 
 <script>
-    function copyVal(text, element) {
+    function copyText(text, btn) {
         navigator.clipboard.writeText(text).then(() => {
-            const btn = element.querySelector('.btn-copy');
-            if(btn) {
-                const orig = btn.innerText;
-                btn.innerText = "تم!";
-                btn.style.background = "#22c55e";
-                setTimeout(() => {
-                    btn.innerText = orig;
-                    btn.style.background = "#2563eb";
-                }, 1200);
-            }
+            const orig = btn.innerText;
+            btn.innerText = "تم!";
+            btn.style.background = "#16a34a";
+            setTimeout(() => {
+                btn.innerText = orig;
+                btn.style.background = "#111827";
+            }, 1200);
         });
     }
 </script>
