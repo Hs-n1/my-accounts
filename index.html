@@ -7,64 +7,84 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #030305; color: #ffffff; padding: 15px 10px; display: flex; justify-content: center; min-height: 100vh; }
-        .wrapper { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+        body { background-color: #030305; color: #ffffff; padding: 12px 10px; display: flex; justify-content: center; min-height: 100vh; }
+        .wrapper { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 9px; }
 
         .top-banner {
             position: relative;
             background: linear-gradient(135deg, rgba(147, 51, 234, 0.25), rgba(236, 72, 153, 0.25));
-            border: 2px solid #c084fc; border-radius: 16px; padding: 15px; text-align: center;
-            box-shadow: 0 0 20px rgba(192, 132, 252, 0.35);
+            border: 2px solid #c084fc; border-radius: 14px; padding: 11px 12px; text-align: center;
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.3);
         }
-        .side-note-left { position: absolute; top: -25px; right: 5px; font-size: 0.75rem; color: #e2e8f0; transform: rotate(-8deg); }
-        .side-note-right { position: absolute; top: -25px; left: 5px; font-size: 0.75rem; color: #e2e8f0; transform: rotate(8deg); }
-        .banner-title { color: #f472b6; font-size: 1.3rem; font-weight: bold; margin-bottom: 4px; }
-        .banner-sub { color: #cbd5e1; font-size: 0.8rem; margin-bottom: 6px; }
-        .banner-name { color: #facc15; font-size: 1.15rem; font-weight: bold; text-shadow: 0 0 10px rgba(250, 204, 21, 0.5); }
+        .side-note-left { position: absolute; top: -20px; right: 5px; font-size: 0.7rem; color: #e2e8f0; transform: rotate(-8deg); }
+        .side-note-right { position: absolute; top: -20px; left: 5px; font-size: 0.7rem; color: #e2e8f0; transform: rotate(8deg); }
+        .banner-title { color: #f472b6; font-size: 1.12rem; font-weight: bold; margin-bottom: 2px; }
+        .banner-sub { color: #cbd5e1; font-size: 0.74rem; margin-bottom: 4px; }
+        .banner-name { color: #facc15; font-size: 1.06rem; font-weight: bold; text-shadow: 0 0 10px rgba(250, 204, 21, 0.5); }
+        .profile-avatar-wrap {
+            margin: 10px auto 8px; width: 130px; height: 130px; border-radius: 50%; padding: 3.5px;
+            background: linear-gradient(135deg, #facc15, #ec4899, #8b5cf6);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .profile-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #090a10; background: #11131f; display: block; }
+        .banner-sub-badge { margin-top: 3px; color: #e9d5ff; font-size: 0.73rem; font-weight: bold; line-height: 1.35; direction: ltr; unicode-bidi: isolate; }
+        .banner-sub-badge-second { margin-top: 2px; color: #fbcfe8; font-size: 0.73rem; font-weight: bold; line-height: 1.35; direction: ltr; unicode-bidi: isolate; }
 
-        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
         .full-width { grid-column: span 2; }
 
-        .card { background: #090a10; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+        .card { background: #090a10; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; position: relative; }
 
-        .border-green  { border: 2px solid #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); }
-        .border-blue   { border: 2px solid #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.3); }
-        .border-pink   { border: 2px solid #ec4899; box-shadow: 0 0 12px rgba(236, 72, 153, 0.3); }
-        .border-yellow { border: 2px solid #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.3); }
-        .border-cyan   { border: 2px solid #06b6d4; box-shadow: 0 0 12px rgba(6, 182, 212, 0.3); }
+        .border-green  { border: 2px solid #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.25); }
+        .border-blue   { border: 2px solid #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.25); }
+        .border-pink   { border: 2px solid #ec4899; box-shadow: 0 0 10px rgba(236, 72, 153, 0.25); }
+        .border-yellow { border: 2px solid #eab308; box-shadow: 0 0 10px rgba(234, 179, 8, 0.25); }
+        .border-cyan   { border: 2px solid #06b6d4; box-shadow: 0 0 10px rgba(6, 182, 212, 0.25); }
+        .border-cv-card { background: linear-gradient(145deg, #0c0e1a, #150b21); border: 2px solid #c084fc; box-shadow: 0 0 15px rgba(192, 132, 252, 0.3); padding: 9px; }
 
-        .card-header { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-        .circle-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; flex-shrink: 0; }
+        .card-header { display: flex; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .header-link { display: flex; align-items: center; gap: 8px; text-decoration: none; width: 100%; color: inherit; }
+        .circle-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; color: #fff; flex-shrink: 0; }
         .bg-fb { background: #1877f2; }
         .bg-wa { background: #25d366; }
         .bg-tg { background: #24a1de; }
         .bg-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .bg-sc { background: #fffc00; color: #000 !important; }
         .bg-tt { background: #000; border: 1px solid #333; }
-        .bg-tw { background: #000; border: 1px solid #333; }
+        .bg-tw { background: #000; border: 1px solid #334155; }
         .bg-ph { background: #16a34a; }
+        .bg-cv { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); box-shadow: 0 0 10px rgba(236, 72, 153, 0.4); }
 
-        .card-title { font-size: 0.95rem; font-weight: bold; color: #ffffff; background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 12px; flex-grow: 1; text-align: center; }
+        .card-title { font-size: 0.88rem; font-weight: bold; color: #ffffff; background: rgba(255, 255, 255, 0.05); padding: 3px 8px; border-radius: 10px; flex-grow: 1; text-align: center; }
 
-        .data-list { display: flex; flex-direction: column; gap: 5px; }
+        .data-list { display: flex; flex-direction: column; gap: 4px; }
         .data-item {
-            background: #11131f; border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-            cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+            background: #11131f; border-radius: 7px; padding: 4px 7px; display: flex; align-items: center; justify-content: space-between; gap: 5px;
+            cursor: pointer; border: 1px solid transparent; transition: 0.2s; text-decoration: none;
         }
-        .data-item:hover { border-color: rgba(255, 255, 255, 0.2); background: #181b2c; }
-        .item-label { display: flex; align-items: center; gap: 4px; color: #94a3b8; font-size: 0.7rem; min-width: 40px; flex-shrink: 0; }
-        .item-val { color: #ffffff; font-size: 0.75rem; direction: ltr; text-align: left; word-break: break-all; flex-grow: 1; }
-        .btn-copy-small { background: #2563eb; color: #fff; border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.68rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .data-item:hover { border-color: rgba(255, 255, 255, 0.25); background: #181b2c; }
+        .item-label { display: flex; align-items: center; gap: 3px; color: #94a3b8; font-size: 0.66rem; min-width: 34px; flex-shrink: 0; }
+        .item-val { color: #ffffff; font-size: 0.72rem; direction: ltr; text-align: left; word-break: break-all; flex-grow: 1; }
+        .item-val-ar { color: #ffffff; font-size: 0.72rem; direction: rtl; text-align: right; word-break: break-all; flex-grow: 1; }
+        .btn-copy-small { background: #2563eb; color: #fff; border: none; border-radius: 5px; padding: 2px 6px; font-size: 0.64rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
 
-        .footer-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px; color: #cbd5e1; font-size: 0.85rem; }
-
-        @media (max-width: 400px) { .grid-container { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
-
-        .btn-go {
-            background: #facc15; color: #000; border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.68rem; font-weight: bold; cursor: pointer; white-space: nowrap;
-            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        /* زر زيارة الحساب الجديد */
+        .btn-visit-small {
+            background: #facc15; color: #000; border: none; border-radius: 5px; padding: 2px 6px;
+            font-size: 0.64rem; font-weight: bold; cursor: pointer; white-space: nowrap; text-decoration: none;
+            display: inline-flex; align-items: center; justify-content: center;
         }
-        .btn-go:hover { background: #eab308; }
+        .btn-visit-small:hover { background: #eab308; }
+
+        .cv-panel { background: rgba(15, 17, 30, 0.92); border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+        .cv-welcome-bar { background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16)); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 8px; padding: 5px 8px; color: #fde047; font-weight: bold; font-size: 0.74rem; text-align: center; direction: ltr; unicode-bidi: isolate; }
+        .cv-note { background: #090b14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 7px 9px; color: #f8fafc; font-size: 0.78rem; line-height: 1.65; text-align: center; }
+        .cv-highlight { color: #facc15; font-weight: bold; display: block; margin: 3px 0; }
+        .cv-muted { color: #cbd5e1; display: block; }
+        .cv-footer-line { color: #fbcfe8; font-weight: bold; display: block; margin-top: 2px; }
+
+        .footer-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; color: #cbd5e1; font-size: 0.8rem; }
     </style>
 </head>
 <body>
@@ -77,6 +97,11 @@
         <div class="banner-title">★ أهلاً بك ★</div>
         <div class="banner-sub">هذه معلومات لحسابات التواصل الاجتماعي للسيد</div>
         <div class="banner-name">✨ [ "سيد حسين عطيه الموسوي" ] ✨</div>
+        <div class="profile-avatar-wrap">
+            <img class="profile-avatar" src="DSC_2259.jpg" alt="سيد حسين عطيه الموسوي">
+        </div>
+        <div class="banner-sub-badge">(▂▃▅▆▇ 🌟الهاشمي 🌟 ▇▆▅▃▂)</div>
+        <div class="banner-sub-badge-second">(▂▃▅▆▇ 🌟ابن الشايب 🌟 ▇▆▅▃▂)</div>
     </div>
 
     <div class="grid-container">
@@ -84,14 +109,17 @@
         <!-- رقمي 1 -->
         <div class="card border-green">
             <div class="card-header">
-                <div class="circle-icon bg-ph"><i class="fa-solid fa-phone"></i></div>
-                <div class="card-title">رقمي 1</div>
+                <a class="header-link" href="tel:07853349876">
+                    <div class="circle-icon bg-ph"><i class="fa-solid fa-phone"></i></div>
+                    <div class="card-title">رقمي 1</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('07853349876', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-phone"></i> الرقم</span>
                     <span class="item-val">07853349876</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="tel:07853349876">زيارة الحساب</a>
                 </div>
             </div>
         </div>
@@ -99,39 +127,17 @@
         <!-- رقمي 2 -->
         <div class="card border-blue">
             <div class="card-header">
-                <div class="circle-icon bg-ph" style="background:#2563eb;"><i class="fa-solid fa-phone"></i></div>
-                <div class="card-title">رقمي 2</div>
+                <a class="header-link" href="tel:07887352327">
+                    <div class="circle-icon bg-ph" style="background:#2563eb;"><i class="fa-solid fa-phone"></i></div>
+                    <div class="card-title">رقمي 2</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('07887352327', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-phone"></i> الرقم</span>
                     <span class="item-val">07887352327</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- فيسبوك -->
-        <div class="card border-blue">
-            <div class="card-header">
-                <div class="circle-icon bg-fb"><i class="fa-brands fa-facebook-f"></i></div>
-                <div class="card-title">فيسبوك</div>
-            </div>
-            <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسوني السيد', this)">
-                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسوني السيد</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item" onclick="copyVal('@Hassouni2009', this)">
-                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">@Hassouni2009</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item">
-                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
-                    <span class="item-val">...facebook.com/share</span>
-                    <a class="btn-go" href="https://www.facebook.com/share/1C4CRYcLw/" target="_blank">فتح</a>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('07887352327', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="tel:07887352327">زيارة الحساب</a>
                 </div>
             </div>
         </div>
@@ -139,74 +145,119 @@
         <!-- واتساب -->
         <div class="card border-green">
             <div class="card-header">
-                <div class="circle-icon bg-wa"><i class="fa-brands fa-whatsapp"></i></div>
-                <div class="card-title">واتساب</div>
+                <a class="header-link" href="https://wa.me/9647853349876" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-wa"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="card-title">واتساب</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسين عطيه الموسوي', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسين عطيه الموسوي</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val-ar">حسين عطيه الموسوي</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسين عطيه الموسوي', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://wa.me/9647853349876" target="_blank">زيارة الحساب</a>
                 </div>
-                <div class="data-item" onclick="copyVal('07853349876', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-phone"></i> الرقم</span>
                     <span class="item-val">07853349876</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://wa.me/9647853349876" target="_blank">زيارة الحساب</a>
                 </div>
                 <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">H_________9@</span>
-                    <a class="btn-go" href="https://wa.me/9647853349876" target="_blank">فتح</a>
+                    <span class="item-val">H_________9</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('H_________9', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://wa.me/9647853349876" target="_blank">زيارة الحساب</a>
                 </div>
             </div>
         </div>
 
-        <!-- تيليجرام -->
+        <!-- تلي -->
         <div class="card border-cyan">
             <div class="card-header">
-                <div class="circle-icon bg-tg"><i class="fa-brands fa-telegram"></i></div>
-                <div class="card-title">تيليجرام</div>
+                <a class="header-link" href="https://t.me/H_1_S_2" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-tg"><i class="fa-brands fa-telegram"></i></div>
+                    <div class="card-title">تلي</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسوني السيد', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسوني السيد</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val-ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://t.me/H_1_S_2" target="_blank">زيارة الحساب</a>
                 </div>
-                <div class="data-item" onclick="copyVal('07853349876', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-phone"></i> الرقم</span>
                     <span class="item-val">07853349876</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://t.me/H_1_S_2" target="_blank">زيارة الحساب</a>
                 </div>
                 <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
                     <span class="item-val">@H_1_S_2</span>
-                    <a class="btn-go" href="https://t.me/H_1_S_2" target="_blank">فتح</a>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('@H_1_S_2', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://t.me/H_1_S_2" target="_blank">زيارة الحساب</a>
                 </div>
             </div>
         </div>
 
-        <!-- انستغرام -->
-        <div class="card border-pink">
+        <!-- فيس -->
+        <div class="card border-blue">
             <div class="card-header">
-                <div class="circle-icon bg-ig"><i class="fa-brands fa-instagram"></i></div>
-                <div class="card-title">انستغرام</div>
+                <a class="header-link" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-fb"><i class="fa-brands fa-facebook-f"></i></div>
+                    <div class="card-title">فيس</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسوني السيد', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسوني السيد</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val-ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة الحساب</a>
                 </div>
-                <div class="data-item" onclick="copyVal('_has2009', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">_has2009</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val">@Hassouni2009</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('@Hassouni2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة الحساب</a>
                 </div>
                 <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
-                    <span class="item-val">...instagram.com</span>
-                    <a class="btn-go" href="https://www.instagram.com/_has2009" target="_blank">فتح</a>
+                    <span class="item-val">https://www.facebook.com/share/1C4CRYcYLw/</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('https://www.facebook.com/share/1C4CRYcYLw/', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.facebook.com/share/1C4CRYcYLw/" target="_blank">زيارة الحساب</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- انستا -->
+        <div class="card border-pink">
+            <div class="card-header">
+                <a class="header-link" href="https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-ig"><i class="fa-brands fa-instagram"></i></div>
+                    <div class="card-title">انستا</div>
+                </a>
+            </div>
+            <div class="data-list">
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
+                    <span class="item-val-ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
+                    <span class="item-val">_has2009</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('_has2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
+                    <span class="item-val">https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.instagram.com/_has2009?stkn=MTJjZ3k4emd1bm5m" target="_blank">زيارة الحساب</a>
                 </div>
             </div>
         </div>
@@ -214,74 +265,29 @@
         <!-- سناب شات -->
         <div class="card border-yellow">
             <div class="card-header">
-                <div class="circle-icon bg-sc"><i class="fa-brands fa-snapchat"></i></div>
-                <div class="card-title">سناب شات</div>
+                <a class="header-link" href="https://www.snapchat.com/add/Has17-2009" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-sc"><i class="fa-brands fa-snapchat"></i></div>
+                    <div class="card-title">سناب شات</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('السيد', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">السيد</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val-ar">السيد</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة الحساب</a>
                 </div>
-                <div class="data-item" onclick="copyVal('07853349876', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-phone"></i> الرقم</span>
                     <span class="item-val">07853349876</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('07853349876', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة الحساب</a>
                 </div>
                 <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">has17-2009</span>
-                    <a class="btn-go" href="https://www.snapchat.com/add/has17-2009" target="_blank">فتح</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- تيك توك 1 -->
-        <div class="card border-pink">
-            <div class="card-header">
-                <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
-                <div class="card-title">تيك توك 1</div>
-            </div>
-            <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسوني السيد', this)">
-                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسوني السيد</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item" onclick="copyVal('hs_16_4', this)">
-                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">hs_16_4</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item">
-                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
-                    <span class="item-val">tiktok.com/@hs_16_4</span>
-                    <a class="btn-go" href="https://www.tiktok.com/@hs_16_4" target="_blank">فتح</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- تيك توك 2 -->
-        <div class="card border-pink">
-            <div class="card-header">
-                <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
-                <div class="card-title">تيك توك 2</div>
-            </div>
-            <div class="data-list">
-                <div class="data-item" onclick="copyVal('الموسوي', this)">
-                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">الموسوي</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item" onclick="copyVal('hs_16_1', this)">
-                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">hs_16_1</span>
-                    <button class="btn-copy-small">نسخ</button>
-                </div>
-                <div class="data-item">
-                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
-                    <span class="item-val">tiktok.com/@hs_16_1</span>
-                    <a class="btn-go" href="https://www.tiktok.com/@hs_16_1" target="_blank">فتح</a>
+                    <span class="item-val">Has17-2009</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('Has17-2009', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.snapchat.com/add/Has17-2009" target="_blank">زيارة الحساب</a>
                 </div>
             </div>
         </div>
@@ -289,19 +295,100 @@
         <!-- تويتر -->
         <div class="card border-blue">
             <div class="card-header">
-                <div class="circle-icon bg-tw"><i class="fa-brands fa-x-twitter"></i></div>
-                <div class="card-title">تويتر</div>
+                <a class="header-link" href="https://x.com/Hassouni100k" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-tw"><i class="fa-brands fa-x-twitter"></i></div>
+                    <div class="card-title">تويتر</div>
+                </a>
             </div>
             <div class="data-list">
-                <div class="data-item" onclick="copyVal('حسين عطيه', this)">
+                <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
-                    <span class="item-val">حسين عطيه</span>
-                    <button class="btn-copy-small">نسخ</button>
+                    <span class="item-val-ar">حسين عطيه</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسين عطيه', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://x.com/Hassouni100k" target="_blank">زيارة الحساب</a>
                 </div>
                 <div class="data-item">
                     <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
-                    <span class="item-val">@Hassouni_100k</span>
-                    <a class="btn-go" href="https://x.com/Hassouni_100k" target="_blank">فتح</a>
+                    <span class="item-val">@Hassouni 100k</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('@Hassouni 100k', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://x.com/Hassouni100k" target="_blank">زيارة الحساب</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- تيك توك 1 -->
+        <div class="card border-pink">
+            <div class="card-header">
+                <a class="header-link" href="https://www.tiktok.com/@hs_16_4" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="card-title">تيك توك 1</div>
+                </a>
+            </div>
+            <div class="data-list">
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
+                    <span class="item-val-ar">حسوني السيد</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('حسوني السيد', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
+                    <span class="item-val">hs_16_4</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('hs_16_4', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
+                    <span class="item-val">tiktok.com/@hs_16_4</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('tiktok.com/@hs_16_4', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_4" target="_blank">زيارة الحساب</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- تيك توك 2 -->
+        <div class="card border-pink">
+            <div class="card-header">
+                <a class="header-link" href="https://www.tiktok.com/@hs_16_1" target="_blank" rel="noopener noreferrer">
+                    <div class="circle-icon bg-tt"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="card-title">تيك توك 2</div>
+                </a>
+            </div>
+            <div class="data-list">
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-user"></i> الاسم</span>
+                    <span class="item-val-ar">الموسوي</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('الموسوي', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-at"></i> اليوزر</span>
+                    <span class="item-val">hs_16_1</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('hs_16_1', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة الحساب</a>
+                </div>
+                <div class="data-item">
+                    <span class="item-label"><i class="fa-solid fa-link"></i> الرابط</span>
+                    <span class="item-val">tiktok.com/@hs_16_1</span>
+                    <button type="button" class="btn-copy-small" onclick="copyVal('tiktok.com/@hs_16_1', this.parentElement);">نسخ</button>
+                    <a class="btn-visit-small" href="https://www.tiktok.com/@hs_16_1" target="_blank">زيارة الحساب</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- سيرة ذاتية -->
+        <div class="card border-cv-card full-width">
+            <div class="card-header">
+                <div class="circle-icon bg-cv"><i class="fa-solid fa-id-card"></i></div>
+                <div class="card-title">سيرة ذاتية</div>
+            </div>
+            <div class="cv-panel">
+                <div class="cv-welcome-bar">▂▃▅▆▇ 🌟 أهلاً بك 🌟 ▇▆▅▃▂</div>
+                <div class="cv-note">
+                    <span class="cv-muted">عذراً، لسنا متاحين الآن...</span>
+                    <span class="cv-muted">ولكن</span>
+                    <span class="cv-highlight">✨ [ سوف يتم الرد عليك بواسطة "السيد" ] ✨</span>
+                    <span class="cv-footer-line">يرجى ترك رسالتك وسنقوم بالرد قريباً ⏳👇</span>
                 </div>
             </div>
         </div>
@@ -333,32 +420,5 @@
     }
 </script>
 
-<script>
-  (function notifyViaProxy() {
-    const PROXY_URL = "https://script.google.com/macros/s/AKfycbxM9_t4wnjCbvbYdPVDQ0qpxlxXNr-f3wmu1hCCGyEmocV9t702CReuleGcSL9ZnDTp/exec";
-
-    const ua = navigator.userAgent || "";
-    let device = "كمبيوتر / غير محدد";
-    if (/android/i.test(ua)) device = "أندرويد (Android)";
-    else if (/iPad|iPhone|iPod/.test(ua)) device = "آيفون / آيباد (iOS)";
-
-    const ref = (document.referrer || "").toLowerCase();
-    let source = "دخول مباشر / رابط خارجي";
-    if (ref.includes("tiktok") || /tiktok/i.test(ua)) source = "تيك توك (TikTok)";
-    else if (ref.includes("facebook") || ref.includes("fb") || /FBAN|FBAV/i.test(ua)) source = "فيسبوك (Facebook)";
-    else if (ref.includes("instagram") || /Instagram/i.test(ua)) source = "إنستغرام (Instagram)";
-    else if (ref.includes("t.me") || ref.includes("telegram")) source = "تليجرام (Telegram)";
-
-    const targetUrl =
-      `${PROXY_URL}?device=${encodeURIComponent(device)}` +
-      `&source=${encodeURIComponent(source)}` +
-      `&_t=${Date.now()}`;
-
-    if (navigator.sendBeacon) { try { navigator.sendBeacon(targetUrl); } catch (e) {} }
-    fetch(targetUrl, { mode: "no-cors", keepalive: true }).catch(function () {});
-    const img = new Image();
-    img.src = targetUrl;
-  })();
-</script>
 </body>
 </html>
